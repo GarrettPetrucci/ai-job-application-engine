@@ -1,0 +1,55 @@
+[
+  {
+    "source": "ashby", "board": "demo-copper-finch", "company": "Copper Finch Systems",
+    "observed": "2030-06-04T12:00:00+00:00",
+    "payload": {
+      "id": "00000000-0000-4000-8000-000000000101",
+      "jobUrl": "https://jobs.ashbyhq.com/demo-copper-finch/00000000-0000-4000-8000-000000000101?utm_source=fixture",
+      "title": "Data Engineer",
+      "descriptionHtml": "<h2>Required qualifications</h2><ul><li>Build data pipelines with SQL and Python.</li><li>Implement data quality checks.</li></ul><h2>Preferred qualifications</h2><ul><li>Experience with Airflow.</li></ul>",
+      "workplaceType": "Hybrid", "employmentType": "FullTime", "location": "Portland, OR",
+      "address": {"postalAddress": {"addressLocality": "Portland", "addressRegion": "OR", "addressCountry": "US"}},
+      "publishedAt": "2030-06-02T14:00:00+00:00", "isListed": true
+    }
+  },
+  {
+    "source": "ashby", "board": "demo-copper-finch", "company": "Copper Finch Systems",
+    "observed": "2030-06-04T12:00:00+00:00", "replay_of": 0
+  },
+  {
+    "source": "ashby", "board": "demo-copper-finch", "company": "Copper Finch Systems",
+    "observed": "2030-06-05T12:00:00+00:00", "replay_of": 0,
+    "override": {"descriptionHtml": "<h2>Required qualifications</h2><ul><li>Build data pipelines with SQL and Python.</li><li>Monitor data quality checks.</li></ul><h2>Preferred qualifications</h2><ul><li>Experience with Airflow.</li></ul>"}
+  },
+  {
+    "source": "greenhouse", "board": "demo-juniper-harbor", "company": "Juniper Harbor Labs",
+    "observed": "2030-06-05T12:00:00+00:00",
+    "payload": {
+      "id": 202, "internal_job_id": 2202, "requisition_id": "DEMO-202",
+      "absolute_url": "https://boards.greenhouse.io/demo-juniper-harbor/jobs/202?gh_src=fixture",
+      "title": "Analytics Engineer", "first_published": "2030-06-03T09:00:00Z",
+      "location": {"name": "Portland, OR"},
+      "content": "&lt;h2&gt;Required qualifications&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;Build reporting models with SQL and dbt.&lt;/li&gt;&lt;li&gt;Implement data quality checks.&lt;/li&gt;&lt;/ul&gt;",
+      "metadata": [{"name": "Employment Type", "value": "Full-time"}, {"name": "Workplace Type", "value": "On-site"}]
+    }
+  },
+  {
+    "source": "lever", "board": "demo-violet-quay", "company": "Violet Quay Robotics",
+    "observed": "2030-06-05T12:00:00+00:00",
+    "payload": {
+      "id": "00000000-0000-4000-8000-000000000303",
+      "hostedUrl": "https://jobs.lever.co/demo-violet-quay/00000000-0000-4000-8000-000000000303",
+      "text": "Data Platform Engineer", "createdAt": 1906603200000, "country": "US", "workplaceType": "on-site",
+      "categories": {"location": "Portland, OR", "commitment": "Full-time"},
+      "lists": [{"text": "Required qualifications", "content": "<ul><li>Build pipelines with Python and Spark.</li><li>Maintain Kubernetes infrastructure.</li></ul>"}]
+    }
+  },
+  {
+    "source": "ashby", "board": "demo-copper-finch", "company": "Copper Finch Systems",
+    "observed": "2030-06-05T12:00:00+00:00", "replay_of": 0, "override": {"isListed": false}
+  },
+  {
+    "source": "ashby", "board": "demo-copper-finch", "company": "Copper Finch Systems",
+    "observed": "2030-06-05T12:00:00+00:00", "replay_of": 0, "override": {"id": "invalid-fixture-id"}
+  }
+]
