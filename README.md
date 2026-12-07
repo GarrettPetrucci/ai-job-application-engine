@@ -1,107 +1,102 @@
 # AI Job Application Engine V3
 
-A Python and SQLite portfolio project that turns job-posting data into a traceable, evidence-checked application package. The demo runs on fictional data and presents the results in a local browser.
+AI Job Application Engine V3 is a Python platform that ingests LinkedIn job alerts through Gmail, resolves employer postings, generates evidence-grounded application documents, prepares supported browser forms, and reconciles employer confirmations into SQLite and Excel. Final submission remains under human control.
 
-The engineering problem is preserving the chain of evidence from a source posting and an approved experience record to each claim in a generated document. The engine keeps posting revisions, records the evidence behind a match, and checks the draft before recording artifacts. A test case shows an unsupported metric and technology being rejected even when the claim cites a real fixture fact.
+This source-visible portfolio edition runs the original V3 dashboard and workflow coordinator against fictional applicant data and synthetic services. It includes the original public quick replay for a shorter walkthrough of posting normalization, factual validation, and artifact hashing.
 
-This is an independent, AI-assisted engineering project. I defined the workflow, data contracts, validation rules, and test scenarios, and reviewed the outputs.
+I am the independent developer. I direct AI-assisted implementation, define the architecture and data contracts, make technical decisions, design the verification scenarios, and review implementation and test results. This is an ongoing project.
 
-## Demo
+## Run V3 and the quick replay
 
-The pipeline view shows fixture replay, deduplication, role fit, and the resulting package.
-
-![Synthetic pipeline report with posting versions, matched skills, and gaps](docs/screenshots/pipeline.png)
-
-The grounding view shows a supported excerpt, a rejected claim, and the generated artifacts' hash prefixes.
-
-![Synthetic grounding report showing pass and hard fail outcomes](docs/screenshots/grounding.png)
-
-## Architecture and data flow
-
-```mermaid
-flowchart LR
-    F["Synthetic ATS-shaped JSON"] --> N["Normalize and identify postings"]
-    N --> DB[("SQLite jobs and observations")]
-    E["Approved synthetic evidence"] --> S["Content-addressed evidence"]
-    S --> DB
-    DB --> Q["Score requirement coverage"]
-    DB --> B["Retrieve evidence and build request"]
-    Q --> R["Local review"]
-    B --> W["Deterministic fixture writer"]
-    W --> V["Validate claims and citations"]
-    V -->|Pass| D["Generate temporary DOCX"]
-    V -->|Hard fail| R
-    D --> A["Register artifact hashes"]
-    A --> DB
-    A --> R
-```
-
-1. **Normalize and deduplicate.** Map fictional Ashby, Greenhouse, and Lever payloads into Pydantic records. Canonical URLs and source identifiers group observations under stable job identities. An exact replay reuses its observation. Changed posting text can be retained separately.
-2. **Version and qualify.** Content-addressed evidence revisions are scoped to an applicant. Requirement coverage records matches, gaps, and supporting fact IDs. The score measures recognized requirements in the fixture.
-3. **Draft and validate.** Build a structured model request locally. The demo writer takes exact excerpts from the selected evidence. Rules check citation ownership, employment scope, metric units, and recognized technologies.
-4. **Record and review.** Generate two synthetic Word files in a disposable workspace, hash them, and link the hashes to their run and evidence revision. The package ends at `NEEDS_REVIEW`. The loopback report reads the replay results and exposes two read-only pages.
-
-See the [architecture notes](docs/architecture.md) for the database relationships, validation limits, and differences from the working application.
-
-## Technology stack
-
-| Layer | Technology |
-| --- | --- |
-| Runtime and contracts | Python 3.11+, Pydantic |
-| Storage | SQLite, foreign keys, unique constraints, explicit transactions |
-| Document output | python-docx, SHA-256 artifact hashing |
-| Review | Python HTTP server on loopback, HTML and CSS |
-| Verification | unittest, optional Playwright and Chromium |
-
-## Install and run
-
-From the checkout root on Windows PowerShell:
+The V3 demonstration requires **Python 3.11 or newer** and **Google Chrome**. The expanded Chrome workflow was verified on Windows. Install the dependencies while online or from a local wheelhouse. The demonstrations run offline once installed. Microsoft Word, Microsoft Excel, Gmail, and model accounts are unnecessary.
 
 ```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -e .
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install ".[v3]"
+.\.venv\Scripts\python.exe -m aje_v3
+```
+
+The launcher opens a dashboard on a dynamically selected loopback port. The console also prints the short-lived, one-use launch link. Use `--no-open` to launch without opening a tab automatically. The ledger, mock mailbox, and generated documents belong to a disposable session. Stop the dashboard after closing its prepared Chrome forms, or press Ctrl+C in the console to end the fixture session.
+
+1. On **Home**, select **Start Searching**. Three fictional alert messages contain seven distinct leads after deduplication, including an ambiguous posting, an incomplete listing, a provider cooldown and an unrelated role.
+2. Inspect **Search Results** for the saved source, match category, evidence, and resolution diagnostics. **Applications** shows the fully filled Alder Metric Works form, the partially filled Juniper Signal Lab form, and applications with documents ready and no form filled.
+3. Select **Alder Metric Works** and **Continue Prepared Application**. In the same managed Chrome page, review the approved values and locally selected resume. Select **Complete synthetic application** yourself. The action emits a local event, which produces a synthetic acknowledgment for receipt matching.
+4. Inspect **Applied** in Applications or **History**. The reconciler records the receipt and refreshes the Excel projection. **Settings** shows receipt diagnostics and includes **Check Now**.
+5. Under **Additional fixture scenarios** on Home, load Sable Ridge Research’s revised posting to make a full-posting document upgrade available. Add the ambiguous Juniper receipt to see a confirmation hold. For the normal Juniper path, complete the required custom answer yourself with fictional text before clicking the local completion button.
+
+The quick replay requires the base install only. It normalizes seven input rows, stores three unique postings and four observations, and demonstrates factual rejection and checked artifact hashes.
+
+```powershell
 .\.venv\Scripts\python.exe -m ai_job_engine demo
 .\.venv\Scripts\python.exe -m ai_job_engine serve
 ```
 
-On macOS or Linux:
+The quick replay serves two read-only report pages at `http://127.0.0.1:8765`. Its separate data and report implementation remain available under `src/ai_job_engine`. The expanded dashboard and coordinator live under `src/aje_v3`.
 
-```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install -e .
-.venv/bin/python -m ai_job_engine demo
-.venv/bin/python -m ai_job_engine serve
+## V3 dashboard
+
+[![V3 Home with synthetic search and preparation counts](docs/screenshots/v3-home.png)](docs/screenshots/v3-home.png)
+
+| Screen | What it shows |
+| --- | --- |
+| [Search Results](docs/screenshots/v3-search-results.png) | Saved synthetic observations, fit categories, posting resolution and deferred work |
+| [Ready for Review](docs/screenshots/v3-ready-for-review.png) | Verified resume and cover letter, approved fields, and a required unanswered question |
+| [Local Chrome handoff](docs/screenshots/v3-local-human-handoff.png) | Same-session review and the applicant-controlled fixture completion button |
+| [Needs Attention](docs/screenshots/v3-needs-attention.png) | A receipt requiring human review |
+| [History](docs/screenshots/v3-history-applied.png) | Confirmed synthetic application and audit information |
+| [Settings](docs/screenshots/v3-settings.png) | Fictional profile, preparation controls, and synthetic mailbox status |
+
+## Engineering workflow
+
+```mermaid
+flowchart LR
+  A["Fixture alert messages"] --> B["Parse, normalize, deduplicate"]
+  C["Mock career sites and ATS responses"] --> D["Resolve exact employer posting"]
+  B --> D --> E["Qualify and queue"]
+  F["Approved evidence revision"] --> E
+  F --> G["Retrieve and construct structured writing request"]
+  E --> G --> H["Scripted writer"]
+  H --> I["Validate claims and ownership"]
+  I -->|One correction| H
+  I --> J["Version and hash DOCX"]
+  J --> K["Prepare allowlisted Chrome form"]
+  K --> L["Human reviews and completes local form"]
+  L --> M["Synthetic acknowledgment"]
+  M --> N["Reconcile and export"]
+  B & E & J & K & N --> O[("SQLite ledger")]
+  N --> P["Excel projection"]
+  O --> Q["V3 dashboard"]
 ```
 
-Open <http://127.0.0.1:8765> for the two review pages. Use `serve --port 8766` if needed. The setup installs dependencies. The replay itself needs only the bundled fixtures. Its SQLite file and generated documents live in a temporary directory and are removed on exit.
+Python and Pydantic define the data contracts. SQLite holds the ledger and enforces ownership and state constraints. python-docx creates the two document kinds, openpyxl writes the workbook, and Playwright drives Chrome on the dedicated browser worker. The dashboard uses the Python standard-library HTTP server and its original HTML, CSS, and JavaScript frontend.
 
-## Testing and validation
+The discovery worker saves source observations and qualification evidence. A pool runs up to three document tasks concurrently in the default demo. A separate single browser worker owns the retained form sessions and serializes Playwright actions. Each accepted package retains the observed posting, evidence revision, validation report and artifact hashes. Human completion creates at most one attempt. Receipt matching checks the saved role or requisition, sender evidence, timestamps, and duplicate references.
 
-The replay uses **7 fixture rows**. It normalizes 5 rows into **3 distinct postings and 4 observations**, deduplicates 1 exact replay, skips 1 unlisted row, and rejects 1 malformed row. One fixture draft passes the factual checks and produces two hashed artifacts. A separate draft variant fails the unsupported-claim checks.
+See [system architecture and database relationships](docs/v3-architecture.md), [release verification and scope](docs/v3-release.md), and [third-party notices](THIRD_PARTY_NOTICES.md).
 
-Run the tests with the virtual environment's Python:
+## Test the portfolio
 
-```sh
-python -m unittest discover -s tests -v
+```powershell
+# Base replay, with the base package installed
+.\.venv\Scripts\python.exe -m unittest discover -s tests -p test_portfolio.py -v
+
+# Full portfolio suite, with the V3 extra and Chrome installed
+$env:AJE_CHROME_TESTS = "1"
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+
+# Reproduce expanded dashboard captures
+.\.venv\Scripts\python.exe tests/test_v3_offline.py --screenshots docs/screenshots
 ```
 
-The suite covers normalized posting identity, observation history, evidence ownership, qualification gaps, draft validation, database rollback, document integrity, and the loopback review routes. The replay test denies socket creation, DNS, and connection attempts. The browser check traverses both pages, checks mobile-width navigation, and captures the screenshots.
+The tests cover deduplication, versioned evidence, interrupted discovery, SQLite migration and rollback, the retained Chrome session, local file digest readback, rejection and correction of an unsupported claim, preservation of the previous package, receipt holds, and SQLite-to-Excel reconciliation. They check Python and Chrome network denials separately.
 
-```sh
-python -m pip install -e ".[browser-test]"
-python -m playwright install chromium
-python tools/capture_demo.py
-```
-
-Use `--channel chrome` to capture with installed Google Chrome. Use the same virtual-environment Python as above.
-
-## Development status and scope
+## Development status
 
 | Status | Scope |
 | --- | --- |
-| Implemented and exercised here | Fixture adapters, immutable observations, evidence retrieval, rule-based qualification, structured request assembly, claim checks, temporary DOCX generation, SQLite receipts, and read-only review. |
-| Implemented in the working V3 application | Live posting intake, model-provider connections, a dashboard and preparation queue, and supervised browser handoff with the applicant responsible for final submission. The public replay exercises their offline data and document components. |
-| Experimental in the working project | Provider coverage, local-model writing alternatives, and employer-specific form compatibility. Recorded checks cover selected flows and failures. |
-| Planned portfolio work | Add schema-drift examples and recovery fixtures, expand cross-platform installation checks, and evaluate draft quality on a documented synthetic benchmark. |
+| Implemented and exercised in the portfolio | Synthetic intake, exact and ambiguous matches, incomplete posting handling, qualification, concurrent preparation, grounded and corrected documents, Chrome form review, human completion, email reconciliation and Excel projection |
+| Implemented in the private V3 application | Operational account connectors and employer-specific application workflows. Historical checks covered partial live field preparation, resume attachment verification, and Gmail receipt reconciliation. See the [private versus public comparison](docs/v3-release.md). |
+| Experimental | Broader provider compatibility and alternative model paths in the private project |
+| Planned | Broader operating-system verification and expanded independent fixtures for recovery, model-output quality and changing form layouts |
 
-The public snapshot contains fictional postings, original fixture evidence, and screenshots of the local review. See [third-party notices and source scope](THIRD_PARTY_NOTICES.md) for dependencies and redistribution details.
+The scripted writer exercises structured drafting and validation. It makes no model inference. Chrome verifies local file selections. No remote upload acceptance is inferred. Word documents are generated, reopened, and checked against recorded hashes. Native Word pagination is outside the portfolio verification. The loopback guard, route allowlist, synthetic service wiring and disposable workspace are described in the [release audit](docs/v3-release.md).
