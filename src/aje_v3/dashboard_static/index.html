@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job Engine V3 | Synthetic Portfolio</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+  <script src="/search-results.js" defer></script>
+  <script src="/settings.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Job Engine</a>
+    <nav aria-label="Main navigation">
+      <a id="nav-home" href="#home">Home</a>
+      <a id="nav-search-results" href="#search-results">Search Results</a>
+      <a id="nav-applications" href="#applications">Applications</a>
+      <a id="nav-history" href="#history">History</a>
+      <a id="nav-settings" href="#settings">Settings</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <p id="environment">Local workspace</p>
+      <p>Fictional applicant and jobs</p>
+      <button id="stop-server" class="quiet">Stop dashboard</button>
+    </div>
+  </aside>
+
+  <main>
+    <div id="connection" class="alert" role="status" hidden></div>
+    <div id="action-feedback" class="alert" role="status" hidden></div>
+
+    <section id="home">
+      <header class="page-heading home-heading">
+        <div><h1>Application workspace</h1><p>Replay synthetic job alerts, validated documents, and local Chrome forms.</p></div>
+        <span id="engine-status" class="status">Connecting</span>
+      </header>
+      <div class="card home-controls">
+        <div class="button-row" aria-label="Search and preparation controls">
+          <button id="main-work" class="primary" disabled>Start Searching</button>
+          <button id="prepare-work" data-action="prepare" disabled>Resume Preparation</button>
+          <button id="stop-work" data-action="stop" disabled>Stop work</button>
+        </div>
+        <form id="add-job-form" class="home-add-job" hidden>
+          <label for="posting-url">Job posting URL</label>
+          <input id="posting-url" type="url" maxlength="2048" required autocomplete="off" placeholder="Employer or job-board listing">
+          <button id="add-job" type="submit" disabled>Add Job</button>
+          <details id="posting-details">
+            <summary>Paste posting details</summary>
+            <label>Employer <input name="company" maxlength="200"></label>
+            <label>Job title <input name="title" maxlength="200"></label>
+            <label>Location <input name="location" maxlength="200"></label>
+            <label>Employment type <select name="employment_type"><option value="">Unknown</option><option>Full-time</option><option>Part-time</option><option>Contract</option><option>Temporary</option><option>Internship</option></select></label>
+            <label>Salary <input name="salary" maxlength="100"></label>
+            <label>Full job description <textarea name="description" rows="6" maxlength="80000"></textarea></label>
+            <label class="check"><input type="checkbox" name="confirmed_open"> I checked that this exact posting is open and offers an application route.</label>
+          </details>
+        </form>
+      </div>
+      <details class="card fixture-scenarios">
+        <summary>Additional fixture scenarios</summary>
+        <div class="button-row">
+          <button type="button" data-fixture="revised-posting">Load revised posting</button>
+          <button type="button" data-fixture="ambiguous-receipt">Add ambiguous receipt</button>
+        </div>
+      </details>
+      <div class="metrics" aria-label="Applications by status">
+        <button class="metric" data-filter="In Progress"><span>In Progress</span><strong id="count-progress">—</strong><small>Search and preparation</small></button>
+        <div class="metric review-metric">
+          <button class="review-total" data-filter="Ready for My Review"><span>Ready for Review</span><strong id="count-ready">—</strong></button>
+          <div class="review-breakdown" aria-label="Preparation levels">
+            <button data-filter="Fully Filled"><strong id="count-fully">—</strong><small>Fully Filled</small></button>
+            <button data-filter="Partially Filled"><strong id="count-partially">—</strong><small>Partially Filled</small></button>
+            <button data-filter="Documents Ready" title="Validated resume and cover letter. Finish the employer form yourself."><strong id="count-documents">—</strong><small>Not Filled</small></button>
+          </div>
+        </div>
+        <button class="metric" data-filter="Applied"><span>Applied</span><strong id="count-applied">—</strong><small>Confirmed by employers</small></button>
+        <button class="metric" data-filter="Needs Attention"><span>Needs Attention</span><strong id="count-attention">—</strong><small>Applicant review needed</small></button>
+      </div>
+      <section id="home-progress" class="card home-progress" aria-labelledby="live-heading" hidden>
+        <header class="home-section-title"><h2 id="live-heading">Live progress</h2><span id="last-progress">No progress recorded this session</span></header>
+        <div class="home-status-detail"><h3 id="live-stage" aria-live="polite">Connecting</h3><p id="live-context" hidden></p></div>
+        <p id="work-hint" class="home-notice" hidden></p>
+        <p id="live-problem" class="home-problem" role="status" hidden></p>
+        <div id="batch-progress" class="batch-progress" hidden>
+          <div><span id="batch-screening-label">Batch screening</span><strong id="live-screened">—</strong></div>
+          <progress id="discovery-progress" aria-label="Screened jobs against batch limit" value="0" max="1"></progress>
+        </div>
+        <details class="batch-details"><summary>Batch details</summary><dl class="home-funnel" aria-label="Current batch metrics">
+          <div><dt>Jobs retrieved</dt><dd id="live-retrieved">—</dd></div>
+          <div><dt>Discovered</dt><dd id="live-discovered">—</dd></div>
+          <div><dt>Eligible matches</dt><dd><span id="live-eligible">—</span><small id="live-matches"></small></dd></div>
+          <div><dt>Queued</dt><dd id="live-queued">—</dd></div>
+          <div><dt>Document packages</dt><dd id="live-documents">—</dd></div>
+          <div><dt>Forms prepared</dt><dd id="live-forms">—</dd></div>
+          <div><dt>Verified direct routes</dt><dd id="live-direct">—</dd></div>
+          <div><dt>Verified manual routes</dt><dd id="live-manual">—</dd></div>
+          <div><dt>Preparation failures</dt><dd id="live-failed">—</dd></div>
+        </dl></details>
+      </section>
+      <div class="home-grid">
+        <section class="card home-results" aria-labelledby="home-results-heading">
+          <div class="home-section-title"><h2 id="home-results-heading">Recent results</h2><a href="#search-results">View Search Results</a></div>
+          <ul id="home-results" class="clean-list"></ul>
+          <div id="latest-activity" hidden><h3>Latest activity</h3><ul id="latest-events" class="clean-list"></ul></div>
+          <details id="home-log" hidden><summary>Activity log</summary><ul id="activity" class="clean-list"></ul></details>
+        </section>
+        <section id="home-preparation" class="card home-preparation" aria-labelledby="preparation-heading" hidden>
+          <div class="home-section-title"><h2 id="preparation-heading">Preparation activity</h2><a href="#applications">View Applications</a></div>
+          <div class="home-workers"><span id="live-workers">—</span><span id="live-browser-workers">—</span></div>
+          <ul id="lanes" class="clean-list" hidden></ul>
+          <div id="home-browser" class="home-browser">
+            <h3>Employer form</h3>
+            <p id="browser-label">No managed form is open.</p>
+            <p id="browser-note" hidden></p>
+            <p id="browser-attachments" hidden></p>
+            <ul id="browser-remaining" class="clean-list" hidden></ul>
+            <div id="browser-actions" class="button-row"></div>
+          </div>
+        </section>
+        <section class="card home-sources" aria-labelledby="sources-heading">
+          <div class="home-section-title"><h2 id="sources-heading">Discovery sources</h2><a href="#settings">Settings</a></div>
+          <p id="home-gmail" class="gmail-indicator" role="status">Checking Gmail connection…</p>
+          <p id="linkedin-discovery-note" class="source-note" hidden></p>
+          <dl id="source-availability"><div><dt>Job alerts</dt><dd>Reading preferences…</dd></div></dl>
+        </section>
+      </div>
+    </section>
+
+    <section id="search-results" hidden>
+      <header class="page-heading">
+        <div><h1 id="search-heading">Search Results</h1><p>Inspect saved jobs, qualification decisions, and provider coverage.</p><a id="back-to-history" href="#history" hidden>Back to History</a></div>
+        <button id="refresh-results">Refresh results</button>
+      </header>
+      <div class="filter-bar">
+        <label><span id="search-batch-label">Discovery run</span>
+          <select id="search-batch" aria-labelledby="search-batch-label"><option value="">Latest run</option></select>
+        </label>
+        <div id="search-history-pages" class="button-row" hidden>
+          <button id="newer-batches">Newer batches</button>
+          <button id="older-batches">Older batches</button>
+        </div>
+        <span id="search-history-count" class="muted" role="status"></span>
+      </div>
+      <section id="search-summary" class="card search-summary" aria-labelledby="search-run-title" hidden>
+        <h2 id="search-run-title"></h2>
+        <p id="search-run-meta"></p>
+        <p id="search-run-error"></p>
+        <details class="search-batch-details">
+          <summary>Batch details</summary>
+          <dl id="search-milestones" class="search-milestones"></dl>
+          <p id="search-discovery-milestones" class="muted"></p>
+          <p id="search-summary-note" class="muted"></p>
+          <details id="search-held">
+            <summary id="search-held-title"></summary>
+            <ul id="search-held-reasons" class="search-held-reasons"></ul>
+          </details>
+        </details>
+      </section>
+      <div id="search-feedback" class="alert" role="status" hidden></div>
+      <div class="filter-bar">
+        <label><span id="search-view-label">View</span><select id="search-view" aria-labelledby="search-view-label">
+          <option value="actionable">Eligible for Preparation</option>
+          <option value="manual">Manual Completion</option>
+          <option value="verification">Needs Verification</option>
+          <option value="strong">Strong</option>
+          <option value="target">Target</option>
+          <option value="reach">Reach</option>
+          <option value="super-reach">Super Reach</option>
+          <option value="excluded">Historical/Excluded</option>
+          <option value="processed">Already Processed</option>
+          <option value="prepared">Prepared</option>
+          <option value="queued">Preparation queue</option>
+          <option value="all" selected>All Results</option>
+          <option value="providers">Provider Coverage</option>
+        </select></label>
+        <label><span id="search-label">Find a job</span><input id="search-query" type="search" maxlength="120" placeholder="Employer, title, or location"></label>
+        <span id="search-count" class="muted" role="status"></span>
+      </div>
+      <div class="card application-list">
+        <div id="search-scroll" class="table-scroll" tabindex="0" role="region" aria-label="Search results table">
+          <table id="search-table">
+            <thead><tr id="search-columns"></tr></thead>
+            <tbody id="search-rows"></tbody>
+          </table>
+        </div>
+        <p id="search-empty" class="empty" hidden></p>
+        <div id="search-pages" class="button-row" hidden>
+          <button id="previous-results">Previous page</button>
+          <button id="next-results">Next page</button>
+        </div>
+      </div>
+      <p id="coverage-note" class="muted" hidden>Returned totals can include repeat observations. A dash in Returned or Duplicates means the saved diagnostics did not record that count.</p>
+    </section>
+
+    <section id="applications" hidden>
+      <header class="page-heading"><div><h1 id="applications-heading">Applications</h1><p id="applications-subtitle">Review saved documents and finish your applications.</p></div></header>
+      <section id="history-links" class="card history-links" hidden>
+        <a href="#history-searches">Historical searches and preparation queues</a>
+        <details id="history-activity"><summary>Archived activity</summary>
+          <ul id="history-events" class="clean-list"></ul>
+          <div class="button-row"><button id="newer-events" disabled>Newer events</button><button id="older-events" disabled>Older events</button></div>
+        </details>
+      </section>
+      <div class="filter-bar">
+        <label>Status <select id="filter"><option>All</option><option>In Progress</option><optgroup label="Ready for Review"><option value="Ready for My Review">All Ready for Review</option><option>Fully Filled</option><option>Partially Filled</option><option value="Documents Ready">Not Filled</option></optgroup><optgroup label="Posting status"><option>Posting closed</option><option>Posting changed</option><option>Needs posting verification</option></optgroup><option>Confirmation pending</option><option>Needs Attention</option><option>Applied</option><optgroup label="Archived"><option>Archived/Deferred</option><option>Not Pursuing</option></optgroup></select></label>
+        <label>Find an application <input id="query" type="search" placeholder="Employer or role"></label>
+        <span id="visible-count" class="muted"></span>
+      </div>
+      <div class="applications-grid">
+        <div class="card application-list">
+          <div class="table-scroll"><table><thead><tr><th scope="col">Application</th><th scope="col">Status</th><th scope="col">Fit</th></tr></thead><tbody id="application-rows"></tbody></table></div>
+          <p id="empty-queue" class="empty" hidden>No applications match this view.</p>
+          <div id="queue-pages" class="button-row" hidden>
+            <button id="previous-page">Previous page</button><button id="next-page">Next page</button>
+          </div>
+        </div>
+        <section id="application-detail" class="card application-detail" aria-label="Application details"><p class="empty">Select an application to see its status and documents.</p></section>
+      </div>
+    </section>
+    <section id="settings" hidden>
+      <header class="page-heading"><div><h1>Settings</h1><p>Review the fictional applicant and configure the local preparation run.</p></div></header>
+      <p id="settings-status" class="alert" role="status" hidden></p>
+      <div class="settings-grid">
+        <form id="settings-profile" class="card">
+          <h2>Applicant Profile</h2>
+          <dl class="technical"><dt>Name</dt><dd id="setting-name"></dd><dt>Email</dt><dd id="setting-email"></dd>
+            <dt>Location</dt><dd id="setting-location"></dd><dt>LinkedIn</dt><dd id="setting-linkedin"></dd></dl>
+          <input name="github" type="hidden">
+          <p>Profile and evidence are synthetic fixtures.</p>
+        </form>
+        <form id="settings-search" class="card">
+          <h2>Job Search Preferences</h2>
+          <label>Target roles, one per line <textarea name="target_titles" rows="4"></textarea></label>
+          <label class="check"><input name="include_us_remote" type="checkbox"> Include U.S. remote jobs</label>
+          <label>Preferred base salary minimum <input name="salary_attractive_min" type="number" min="0"></label>
+          <p id="setting-locations" class="muted"></p>
+          <p id="setting-employment" class="muted"></p>
+          <p>Preparation priority follows fit. Strong 80–100%, Target 50–79%, Reach 25–49%, Super Reach 0–24%.</p>
+          <button type="submit">Save search preferences</button>
+        </form>
+        <form id="settings-preparation" class="card">
+          <h2>Writing and preparation</h2>
+          <dl id="writer-settings" class="technical"></dl>
+          <label class="check"><input name="preparation_enabled" type="checkbox"> Automatically prepare documents</label>
+          <label class="check"><input name="automatic_form_preparation" type="checkbox"> Fill supported application fields</label>
+          <label class="check"><input name="automatic_document_attachment" type="checkbox"> Attach validated documents on supported forms</label>
+          <label>Open prepared forms limit <input name="retained_application_forms" type="number" min="1" max="8" required></label>
+          <label>Preparation batch size <input name="max_qualified" type="number" min="1" required></label>
+          <p id="setting-workers" class="muted"></p>
+          <p>Chrome opens prepared forms for Human Handoff. Final submission is manual.</p>
+          <button type="submit">Save preparation settings</button>
+        </form>
+        <div class="card" id="settings-mail-panel">
+          <h2>Synthetic Mailbox and Receipts</h2>
+          <p id="gmail-state" role="status">Gmail status is unavailable until the dashboard loads. Reopen the dashboard from its launcher if this message stays visible.</p>
+          <p id="gmail-setup" class="muted" hidden>Bundled fixture messages</p>
+          <input id="gmail-client" type="file" hidden disabled>
+          <div class="button-row">
+            <button id="gmail-connect" type="button" hidden disabled>Connect Gmail</button>
+            <button id="gmail-check" type="button" disabled>Check Now</button>
+            <button id="gmail-disconnect" type="button" hidden disabled>Disconnect</button>
+            <button id="gmail-refresh" type="button">Retry status</button>
+          </div>
+          <form id="settings-email">
+            <label class="check"><input name="email_confirmation_auto_check" type="checkbox" disabled> Check eligible applications for receipts every 15 minutes while open</label>
+            <button type="submit" disabled>Save email settings</button>
+          </form>
+          <p id="gmail-result" role="status"></p>
+          <details id="gmail-diagnostics" hidden>
+            <summary>Receipt matching details</summary>
+            <p id="gmail-diagnostic-counts"></p>
+            <ul id="gmail-diagnostic-results"></ul>
+          </details>
+        </div>
+        <form id="settings-discovery" class="card" hidden>
+          <h2>Discovery Sources</h2>
+          <div id="provider-settings"></div>
+          <p class="muted">LinkedIn leads use targeted employer lookups. Add Job accepts an exact official posting.</p>
+          <label>Discovery batch size <input type="number" min="1" max="250" required name="max_discovery_jobs"></label>
+          <label>Preparation batch size <input type="number" min="1" required name="max_qualified"></label>
+          <label class="check"><input type="checkbox" name="discover_job_alerts"> Discover jobs from job-alert emails</label>
+          <fieldset>
+            <legend>Job-alert providers</legend>
+            <label class="check"><input type="checkbox" name="alert_linkedin"> LinkedIn</label>
+            <label class="check"><input type="checkbox" name="alert_indeed"> Indeed</label>
+            <label class="check"><input type="checkbox" name="alert_glassdoor"> Glassdoor</label>
+            <label class="check"><input type="checkbox" name="alert_ziprecruiter"> ZipRecruiter</label>
+          </fieldset>
+          <label>Job-alert lookback (days) <input type="number" min="1" max="14" required name="job_alert_lookback_days"></label>
+          <button type="submit">Save discovery settings</button>
+        </form>
+        <div class="card">
+          <h2>Privacy and Connections</h2>
+          <p>The demo feeds independently authored messages to the original receipt matcher. Each confirmed receipt keeps minimal evidence in the local ledger.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="search-detail-dialog" aria-labelledby="search-detail-title">
+    <div class="dialog-header"><h2 id="search-detail-title">Job details</h2><button data-close="search-detail-dialog">Close</button></div>
+    <div id="search-detail"></div>
+  </dialog>
+  <dialog id="preview-dialog"><div class="dialog-header"><h2 id="preview-title">Document preview</h2><button data-close="preview-dialog">Close</button></div><div id="preview-content"></div></dialog>
+  <dialog id="confirmation-dialog">
+    <div class="dialog-header"><h2>Record Employer Confirmation</h2><button data-close="confirmation-dialog">Cancel</button></div>
+    <form id="confirmation-form">
+      <p id="confirmation-application"></p>
+      <p class="muted">Enter the address from the employer’s success page. For a screenshot, use the address shown in the image.</p>
+      <label>Official confirmation URL <input name="url" type="url" required autocomplete="off"></label>
+      <label><span id="confirmation-image-label">Optional PNG screenshot</span> <input name="evidence" type="file" accept="image/png,.png"></label>
+      <label class="check"><input name="witnessed" type="checkbox" required> I saw this page confirm receipt after I submitted this application. Any attached screenshot shows the same address and success message.</label>
+      <p id="confirmation-error" role="status"></p>
+      <button type="submit" class="primary">Record Confirmation</button>
+    </form>
+  </dialog>
+  <dialog id="not-pursuing-dialog" aria-labelledby="not-pursuing-heading">
+    <div class="dialog-header"><h2 id="not-pursuing-heading">Not Pursuing</h2><button data-close="not-pursuing-dialog">Cancel</button></div>
+    <form id="not-pursuing-form">
+      <p id="not-pursuing-application"></p>
+      <label>Reason (optional) <input name="reason" maxlength="500" autocomplete="off"></label>
+      <p id="not-pursuing-error" role="status"></p>
+      <button type="submit" class="primary">Archive Application</button>
+    </form>
+  </dialog>
+  <dialog id="report-submission-dialog" aria-labelledby="report-submission-heading">
+    <div class="dialog-header"><h2 id="report-submission-heading">Report Manual Submission</h2><button data-close="report-submission-dialog">Cancel</button></div>
+    <form id="report-submission-form">
+      <p id="report-submission-role"></p>
+      <label>Submission date and time (optional) <input name="submitted_at" type="datetime-local"></label>
+      <label class="check"><input name="witnessed" type="checkbox" required> I personally submitted this exact application.</label>
+      <p id="report-submission-error" role="status"></p>
+      <button type="submit" class="primary">Save Submission Report</button>
+    </form>
+  </dialog>
+  <dialog id="recover-unsubmitted-dialog" aria-labelledby="recover-unsubmitted-heading">
+    <div class="dialog-header"><h2 id="recover-unsubmitted-heading">I Did Not Submit — Retry Preparation</h2><button data-close="recover-unsubmitted-dialog">Cancel</button></div>
+    <form id="recover-unsubmitted-form">
+      <p id="recover-unsubmitted-role"></p>
+      <label class="check"><input name="confirmed" type="checkbox" required> I confirm that I never submitted this exact application.</label>
+      <p id="recover-unsubmitted-error" role="status"></p>
+      <button type="submit" class="primary">Confirm and Retry Preparation</button>
+    </form>
+  </dialog>
+</body>
+</html>

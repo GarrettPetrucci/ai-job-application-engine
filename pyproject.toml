@@ -4,19 +4,24 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ai-job-application-engine-portfolio"
-version = "0.3.0"
+version = "0.4.0"
 description = "Offline portfolio demo for an evidence-grounded job application workflow"
 requires-python = ">=3.11"
 dependencies = ["pydantic>=2.12,<3", "python-docx==1.2.0"]
 
 [project.optional-dependencies]
 browser-test = ["playwright>=1.60,<2"]
+v3 = ["playwright>=1.60,<2", "openpyxl>=3.1,<4"]
 
 [project.scripts]
 ai-job-engine-portfolio = "ai_job_engine.__main__:main"
+
+ai-job-engine-v3 = "aje_v3.__main__:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
 ai_job_engine = ["fixtures/*.json", "fixtures/*.md", "web/*.css"]
+
+aje_v3 = ["dashboard_static/*.css", "dashboard_static/*.js", "dashboard_static/*.html"]
