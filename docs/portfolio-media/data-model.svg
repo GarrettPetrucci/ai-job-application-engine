@@ -1,0 +1,200 @@
+<svg width="1381pt" height="242pt"
+ viewBox="0.00 0.00 1381.00 242.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(10.08 231.56)">
+<title>Data</title>
+<!-- applicants -->
+<g id="node1" class="node">
+<title>applicants</title>
+<path fill="#edf4ff" stroke="#7494bc" d="M268.63,-134.48C268.63,-134.48 208.33,-134.48 208.33,-134.48 202.33,-134.48 196.33,-128.48 196.33,-122.48 196.33,-122.48 196.33,-110 196.33,-110 196.33,-104 202.33,-98 208.33,-98 208.33,-98 268.63,-98 268.63,-98 274.63,-98 280.63,-104 280.63,-110 280.63,-110 280.63,-122.48 280.63,-122.48 280.63,-128.48 274.63,-134.48 268.63,-134.48"/>
+<text xml:space="preserve" text-anchor="middle" x="238.48" y="-119.54" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#142e4c">APPLICANTS</text>
+<text xml:space="preserve" text-anchor="middle" x="238.48" y="-106.34" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#142e4c">owner</text>
+</g>
+<!-- evidence -->
+<g id="node2" class="node">
+<title>evidence</title>
+<path fill="#edf4ff" stroke="#7494bc" d="M447.22,-183.48C447.22,-183.48 333.12,-183.48 333.12,-183.48 327.12,-183.48 321.12,-177.48 321.12,-171.48 321.12,-171.48 321.12,-159 321.12,-159 321.12,-153 327.12,-147 333.12,-147 333.12,-147 447.22,-147 447.22,-147 453.22,-147 459.22,-153 459.22,-159 459.22,-159 459.22,-171.48 459.22,-171.48 459.22,-177.48 453.22,-183.48 447.22,-183.48"/>
+<text xml:space="preserve" text-anchor="middle" x="390.17" y="-168.54" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#142e4c">EVIDENCE_REVISIONS</text>
+<text xml:space="preserve" text-anchor="middle" x="390.17" y="-155.34" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#142e4c">content fingerprint</text>
+</g>
+<!-- applicants&#45;&gt;evidence -->
+<g id="edge8" class="edge">
+<title>applicants&#45;&gt;evidence</title>
+<path fill="none" stroke="#63798f" d="M280.78,-129.76C294.64,-134.3 310.43,-139.46 325.59,-144.43"/>
+<polygon fill="#63798f" stroke="#63798f" points="324.77,-146.19 330.6,-146.07 325.97,-142.53 324.77,-146.19"/>
+</g>
+<!-- batches -->
+<g id="node6" class="node">
+<title>batches</title>
+<path fill="#edf4ff" stroke="#7494bc" d="M447.52,-85.48C447.52,-85.48 332.82,-85.48 332.82,-85.48 326.82,-85.48 320.82,-79.48 320.82,-73.48 320.82,-73.48 320.82,-61 320.82,-61 320.82,-55 326.82,-49 332.82,-49 332.82,-49 447.52,-49 447.52,-49 453.52,-49 459.52,-55 459.52,-61 459.52,-61 459.52,-73.48 459.52,-73.48 459.52,-79.48 453.52,-85.48 447.52,-85.48"/>
+<text xml:space="preserve" text-anchor="middle" x="390.17" y="-70.54" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#142e4c">DISCOVERY_BATCHES</text>
+<text xml:space="preserve" text-anchor="middle" x="390.17" y="-57.34" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#142e4c">plan, owner and lease</text>
+</g>
+<!-- applicants&#45;&gt;batches -->
+<g id="edge4" class="edge">
+<title>applicants&#45;&gt;batches</title>
+<path fill="none" stroke="#63798f" d="M280.78,-102.72C294.64,-98.18 310.43,-93.02 325.59,-88.05"/>
+<polygon fill="#63798f" stroke="#63798f" points="325.97,-89.95 330.6,-86.41 324.77,-86.29 325.97,-89.95"/>
+</g>
+<!-- apps -->
+<g id="node8" class="node">
+<title>apps</title>
+<path fill="#edf4ff" stroke="#7494bc" d="M426.13,-134.48C426.13,-134.48 354.21,-134.48 354.21,-134.48 348.21,-134.48 342.21,-128.48 342.21,-122.48 342.21,-122.48 342.21,-110 342.21,-110 342.21,-104 348.21,-98 354.21,-98 354.21,-98 426.13,-98 426.13,-98 432.13,-98 438.13,-104 438.13,-110 438.13,-110 438.13,-122.48 438.13,-122.48 438.13,-128.48 432.13,-134.48 426.13,-134.48"/>
+<text xml:space="preserve" text-anchor="middle" x="390.17" y="-119.54" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#142e4c">APPLICATIONS</text>
+<text xml:space="preserve" text-anchor="middle" x="390.17" y="-106.34" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#142e4c">owner + job</text>
+</g>
+<!-- applicants&#45;&gt;apps -->
+<g id="edge6" class="edge">
+<title>applicants&#45;&gt;apps</title>
+<path fill="none" stroke="#63798f" d="M280.78,-116.24C297.51,-116.24 317.06,-116.24 334.92,-116.24"/>
+<polygon fill="#63798f" stroke="#63798f" points="334.91,-118.17 340.41,-116.24 334.91,-114.32 334.91,-118.17"/>
+</g>
+<!-- runs -->
+<g id="node9" class="node">
+<title>runs</title>
+<path fill="#edf4ff" stroke="#7494bc" d="M633.16,-178.48C633.16,-178.48 502.52,-178.48 502.52,-178.48 496.52,-178.48 490.52,-172.48 490.52,-166.48 490.52,-166.48 490.52,-154 490.52,-154 490.52,-148 496.52,-142 502.52,-142 502.52,-142 633.16,-142 633.16,-142 639.16,-142 645.16,-148 645.16,-154 645.16,-154 645.16,-166.48 645.16,-166.48 645.16,-172.48 639.16,-178.48 633.16,-178.48"/>
+<text xml:space="preserve" text-anchor="middle" x="567.84" y="-163.54" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#142e4c">RUNS</text>
+<text xml:space="preserve" text-anchor="middle" x="567.84" y="-150.34" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#142e4c">revision, policy and outcome</text>
+</g>
+<!-- evidence&#45;&gt;runs -->
+<g id="edge9" class="edge">
+<title>evidence&#45;&gt;runs</title>
+<path fill="none" stroke="#63798f" d="M459.59,-163.29C467.42,-163.07 475.46,-162.84 483.46,-162.61"/>
+<polygon fill="#63798f" stroke="#63798f" points="483.2,-164.55 488.64,-162.47 483.09,-160.7 483.2,-164.55"/>
+</g>
+<!-- jobs -->
+<g id="node3" class="node">
+<title>jobs</title>
+<path fill="#edf4ff" stroke="#7494bc" d="M277.82,-60.48C277.82,-60.48 199.14,-60.48 199.14,-60.48 193.14,-60.48 187.14,-54.48 187.14,-48.48 187.14,-48.48 187.14,-36 187.14,-36 187.14,-30 193.14,-24 199.14,-24 199.14,-24 277.82,-24 277.82,-24 283.82,-24 289.82,-30 289.82,-36 289.82,-36 289.82,-48.48 289.82,-48.48 289.82,-54.48 283.82,-60.48 277.82,-60.48"/>
+<text xml:space="preserve" text-anchor="middle" x="238.48" y="-45.54" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#142e4c">JOBS</text>
+<text xml:space="preserve" text-anchor="middle" x="238.48" y="-32.34" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#142e4c">stable opportunity</text>
+</g>
+<!-- obs -->
+<g id="node5" class="node">
+<title>obs</title>
+<path fill="#edf4ff" stroke="#7494bc" d="M443.24,-36.48C443.24,-36.48 337.1,-36.48 337.1,-36.48 331.1,-36.48 325.1,-30.48 325.1,-24.48 325.1,-24.48 325.1,-12 325.1,-12 325.1,-6 331.1,0 337.1,0 337.1,0 443.24,0 443.24,0 449.24,0 455.24,-6 455.24,-12 455.24,-12 455.24,-24.48 455.24,-24.48 455.24,-30.48 449.24,-36.48 443.24,-36.48"/>
+<text xml:space="preserve" text-anchor="middle" x="390.17" y="-21.54" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#142e4c">JOB_OBSERVATIONS</text>
+<text xml:space="preserve" text-anchor="middle" x="390.17" y="-8.34" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#142e4c">versioned input</text>
+</g>
+<!-- jobs&#45;&gt;obs -->
+<g id="edge2" class="edge">
+<title>jobs&#45;&gt;obs</title>
+<path fill="none" stroke="#63798f" d="M290.16,-34.11C299.1,-32.68 308.56,-31.17 317.94,-29.66"/>
+<polygon fill="#63798f" stroke="#63798f" points="318.12,-31.58 323.25,-28.81 317.52,-27.78 318.12,-31.58"/>
+</g>
+<!-- jobs&#45;&gt;apps -->
+<g id="edge7" class="edge">
+<title>jobs&#45;&gt;apps</title>
+<path fill="none" stroke="#63798f" d="M269.77,-60.86C292.89,-75.07 320.82,-92.24 320.82,-92.24 320.82,-92.24 327.03,-94.42 335.71,-97.47"/>
+<polygon fill="#63798f" stroke="#63798f" points="334.82,-99.19 340.64,-99.2 336.09,-95.56 334.82,-99.19"/>
+</g>
+<!-- sources -->
+<g id="node4" class="node">
+<title>sources</title>
+<path fill="#edf4ff" stroke="#7494bc" d="M144.14,-60.48C144.14,-60.48 12,-60.48 12,-60.48 6,-60.48 0,-54.48 0,-48.48 0,-48.48 0,-36 0,-36 0,-30 6,-24 12,-24 12,-24 144.14,-24 144.14,-24 150.14,-24 156.14,-30 156.14,-36 156.14,-36 156.14,-48.48 156.14,-48.48 156.14,-54.48 150.14,-60.48 144.14,-60.48"/>
+<text xml:space="preserve" text-anchor="middle" x="78.07" y="-45.54" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#142e4c">JOB_SOURCES + ALIASES</text>
+<text xml:space="preserve" text-anchor="middle" x="78.07" y="-32.34" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#142e4c">provider and verified identity</text>
+</g>
+<!-- sources&#45;&gt;jobs -->
+<g id="edge1" class="edge">
+<title>sources&#45;&gt;jobs</title>
+<path fill="none" stroke="#63798f" d="M156.42,-42.24C164.36,-42.24 172.32,-42.24 179.99,-42.24"/>
+<polygon fill="#63798f" stroke="#63798f" points="179.92,-44.17 185.42,-42.24 179.92,-40.32 179.92,-44.17"/>
+</g>
+<!-- screen -->
+<g id="node7" class="node">
+<title>screen</title>
+<path fill="#edf4ff" stroke="#7494bc" d="M609.31,-61.48C609.31,-61.48 526.37,-61.48 526.37,-61.48 520.37,-61.48 514.37,-55.48 514.37,-49.48 514.37,-49.48 514.37,-37 514.37,-37 514.37,-31 520.37,-25 526.37,-25 526.37,-25 609.31,-25 609.31,-25 615.31,-25 621.31,-31 621.31,-37 621.31,-37 621.31,-49.48 621.31,-49.48 621.31,-55.48 615.31,-61.48 609.31,-61.48"/>
+<text xml:space="preserve" text-anchor="middle" x="567.84" y="-46.54" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#142e4c">BATCH_JOBS</text>
+<text xml:space="preserve" text-anchor="middle" x="567.84" y="-33.34" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#142e4c">saved assessment</text>
+</g>
+<!-- obs&#45;&gt;screen -->
+<g id="edge3" class="edge">
+<title>obs&#45;&gt;screen</title>
+<path fill="none" stroke="#63798f" d="M455.59,-27.41C472.53,-29.82 490.73,-32.41 507.4,-34.78"/>
+<polygon fill="#63798f" stroke="#63798f" points="506.73,-36.63 512.45,-35.5 507.27,-32.82 506.73,-36.63"/>
+</g>
+<!-- batches&#45;&gt;screen -->
+<g id="edge5" class="edge">
+<title>batches&#45;&gt;screen</title>
+<path fill="none" stroke="#63798f" d="M459.84,-57.86C475.45,-55.73 491.9,-53.48 507.1,-51.4"/>
+<polygon fill="#63798f" stroke="#63798f" points="507.3,-53.32 512.49,-50.67 506.78,-49.5 507.3,-53.32"/>
+</g>
+<!-- apps&#45;&gt;runs -->
+<g id="edge10" class="edge">
+<title>apps&#45;&gt;runs</title>
+<path fill="none" stroke="#63798f" d="M438.25,-128.03C452.87,-131.69 469.43,-135.84 485.69,-139.91"/>
+<polygon fill="#63798f" stroke="#63798f" points="484.87,-141.69 490.67,-141.16 485.8,-137.96 484.87,-141.69"/>
+</g>
+<!-- confirmed -->
+<g id="node13" class="node">
+<title>confirmed</title>
+<path fill="#edf4ff" stroke="#7494bc" d="M1188.74,-153.48C1188.74,-153.48 1047.77,-153.48 1047.77,-153.48 1041.77,-153.48 1035.77,-147.48 1035.77,-141.48 1035.77,-141.48 1035.77,-129 1035.77,-129 1035.77,-123 1041.77,-117 1047.77,-117 1047.77,-117 1188.74,-117 1188.74,-117 1194.74,-117 1200.74,-123 1200.74,-129 1200.74,-129 1200.74,-141.48 1200.74,-141.48 1200.74,-147.48 1194.74,-153.48 1188.74,-153.48"/>
+<text xml:space="preserve" text-anchor="middle" x="1118.25" y="-138.54" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#142e4c">CONFIRMED_SUBMISSIONS</text>
+<text xml:space="preserve" text-anchor="middle" x="1118.25" y="-125.34" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#142e4c">unique receipt reference</text>
+</g>
+<!-- apps&#45;&gt;confirmed -->
+<g id="edge14" class="edge">
+<title>apps&#45;&gt;confirmed</title>
+<path fill="none" stroke="#63798f" d="M438.53,-117.48C558.06,-120.61 873.44,-128.86 1028.55,-132.92"/>
+<polygon fill="#63798f" stroke="#63798f" points="1028.3,-134.84 1033.85,-133.06 1028.4,-130.99 1028.3,-134.84"/>
+</g>
+<!-- documents -->
+<g id="node10" class="node">
+<title>documents</title>
+<path fill="#edf4ff" stroke="#7494bc" d="M809.64,-172.48C809.64,-172.48 701,-172.48 701,-172.48 695,-172.48 689,-166.48 689,-160.48 689,-160.48 689,-148 689,-148 689,-142 695,-136 701,-136 701,-136 809.64,-136 809.64,-136 815.64,-136 821.64,-142 821.64,-148 821.64,-148 821.64,-160.48 821.64,-160.48 821.64,-166.48 815.64,-172.48 809.64,-172.48"/>
+<text xml:space="preserve" text-anchor="middle" x="755.32" y="-157.54" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#142e4c">DOCUMENTS</text>
+<text xml:space="preserve" text-anchor="middle" x="755.32" y="-144.34" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#142e4c">kind, path and SHA&#45;256</text>
+</g>
+<!-- runs&#45;&gt;documents -->
+<g id="edge11" class="edge">
+<title>runs&#45;&gt;documents</title>
+<path fill="none" stroke="#63798f" d="M645.62,-157.76C657.53,-157.37 669.81,-156.97 681.63,-156.59"/>
+<polygon fill="#63798f" stroke="#63798f" points="681.58,-158.52 687.01,-156.42 681.45,-154.67 681.58,-158.52"/>
+</g>
+<!-- sessions -->
+<g id="node11" class="node">
+<title>sessions</title>
+<path fill="#edf4ff" stroke="#7494bc" d="M822.48,-221.48C822.48,-221.48 688.16,-221.48 688.16,-221.48 682.16,-221.48 676.16,-215.48 676.16,-209.48 676.16,-209.48 676.16,-197 676.16,-197 676.16,-191 682.16,-185 688.16,-185 688.16,-185 822.48,-185 822.48,-185 828.48,-185 834.48,-191 834.48,-197 834.48,-197 834.48,-209.48 834.48,-209.48 834.48,-215.48 828.48,-221.48 822.48,-221.48"/>
+<text xml:space="preserve" text-anchor="middle" x="755.32" y="-206.54" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#142e4c">EMPLOYER_SESSIONS</text>
+<text xml:space="preserve" text-anchor="middle" x="755.32" y="-193.34" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#142e4c">pinned run and browser state</text>
+</g>
+<!-- runs&#45;&gt;sessions -->
+<g id="edge12" class="edge">
+<title>runs&#45;&gt;sessions</title>
+<path fill="none" stroke="#63798f" d="M645.62,-178.04C653.4,-179.85 661.35,-181.69 669.21,-183.51"/>
+<polygon fill="#63798f" stroke="#63798f" points="668.53,-185.33 674.32,-184.69 669.4,-181.58 668.53,-185.33"/>
+</g>
+<!-- attempts -->
+<g id="node12" class="node">
+<title>attempts</title>
+<path fill="#edf4ff" stroke="#7494bc" d="M992.77,-196.48C992.77,-196.48 877.48,-196.48 877.48,-196.48 871.48,-196.48 865.48,-190.48 865.48,-184.48 865.48,-184.48 865.48,-172 865.48,-172 865.48,-166 871.48,-160 877.48,-160 877.48,-160 992.77,-160 992.77,-160 998.77,-160 1004.77,-166 1004.77,-172 1004.77,-172 1004.77,-184.48 1004.77,-184.48 1004.77,-190.48 998.77,-196.48 992.77,-196.48"/>
+<text xml:space="preserve" text-anchor="middle" x="935.12" y="-181.54" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#142e4c">SUBMISSION ATTEMPT</text>
+<text xml:space="preserve" text-anchor="middle" x="935.12" y="-168.34" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#142e4c">unique application claim</text>
+</g>
+<!-- sessions&#45;&gt;attempts -->
+<g id="edge13" class="edge">
+<title>sessions&#45;&gt;attempts</title>
+<path fill="none" stroke="#63798f" d="M834.82,-192.2C842.67,-191.1 850.63,-189.98 858.45,-188.88"/>
+<polygon fill="#63798f" stroke="#63798f" points="858.3,-190.84 863.48,-188.17 857.77,-187.03 858.3,-190.84"/>
+</g>
+<!-- attempts&#45;&gt;confirmed -->
+<g id="edge15" class="edge">
+<title>attempts&#45;&gt;confirmed</title>
+<path fill="none" stroke="#63798f" stroke-dasharray="5,2" d="M1005.12,-161.86C1013.8,-159.8 1022.77,-157.67 1031.67,-155.56"/>
+<polygon fill="#63798f" stroke="#63798f" points="1032.08,-157.44 1036.98,-154.3 1031.19,-153.69 1032.08,-157.44"/>
+</g>
+<!-- workbook -->
+<g id="node14" class="node">
+<title>workbook</title>
+<path fill="#ecf9f1" stroke="#68a987" d="M1349.27,-153.48C1349.27,-153.48 1243.74,-153.48 1243.74,-153.48 1237.74,-153.48 1231.74,-147.48 1231.74,-141.48 1231.74,-141.48 1231.74,-129 1231.74,-129 1231.74,-123 1237.74,-117 1243.74,-117 1243.74,-117 1349.27,-117 1349.27,-117 1355.27,-117 1361.27,-123 1361.27,-129 1361.27,-129 1361.27,-141.48 1361.27,-141.48 1361.27,-147.48 1355.27,-153.48 1349.27,-153.48"/>
+<text xml:space="preserve" text-anchor="middle" x="1296.5" y="-138.54" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#142e4c">EXCEL PROJECTION</text>
+<text xml:space="preserve" text-anchor="middle" x="1296.5" y="-125.34" font-family="Helvetica,sans-Serif" font-size="11.00" fill="#142e4c">committed tracker rows</text>
+</g>
+<!-- confirmed&#45;&gt;workbook -->
+<g id="edge16" class="edge">
+<title>confirmed&#45;&gt;workbook</title>
+<path fill="none" stroke="#63798f" d="M1201.19,-135.24C1208.96,-135.24 1216.81,-135.24 1224.47,-135.24"/>
+<polygon fill="#63798f" stroke="#63798f" points="1224.44,-137.17 1229.94,-135.24 1224.44,-133.32 1224.44,-137.17"/>
+</g>
+</g>
+</svg>

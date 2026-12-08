@@ -2,7 +2,7 @@
 
 ## Scope
 
-This candidate expands the existing public repository from its 29-file quick replay. The original replay, fixtures, tests, and two screenshots remain available. The expansion reuses the original V3 ledger, discovery and preparation orchestration, grounding and correction rules, form mapping, handoff state machine, receipt matching, export logic, and dashboard. The V3 launcher constructs a dedicated temporary workspace and explicit synthetic services.
+The published V3 expansion extends the 29-file quick replay. This handoff candidate preserves its executable files and expands the README and synthetic media. The original replay, fixtures, tests, and two screenshots remain available. The expansion reuses the original V3 ledger, discovery and preparation orchestration, grounding and correction rules, form mapping, handoff state machine, receipt matching, export logic, and dashboard. The V3 launcher constructs a dedicated temporary workspace and explicit synthetic services.
 
 | Capability | Working V3 project | Expanded portfolio |
 | --- | --- | --- |
@@ -27,7 +27,8 @@ The working-project publication manifest determined reuse. Class A first-party c
 
 | Measurement | Expanded public candidate |
 | --- | --- |
-| Git tree | 105 tracked files, including nine screenshots |
+| Published V3 baseline | 105 tracked files and nine screenshots |
+| Proposed portfolio tree | See the [exact manifest](PUBLIC_FILE_MANIFEST.md) for the staged documentation and media additions. |
 | Original V3 reuse | 53 of 68 original Python module names represented in full or in part, plus all five dashboard frontend files |
 | Expanded V3 package | 59 Python modules and five dashboard assets, totaling 20,701 physical source lines |
 | Both packaged demos | 81 Python, HTML, CSS and JavaScript source files, totaling 24,230 physical lines |
