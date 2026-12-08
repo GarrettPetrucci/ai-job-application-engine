@@ -1,6 +1,6 @@
 # Exact portfolio file manifest
 
-The candidate contains 105 tracked files, including this manifest. This list includes the earlier public replay and its assets. It excludes build products and runtime data.
+The proposed public tree contains 112 files, including this manifest. It preserves the executable source, tests and original fixture assets from the approved V3 baseline.
 
 - `.gitattributes`
 - `.gitignore`
@@ -8,6 +8,13 @@ The candidate contains 105 tracked files, including this manifest. This list inc
 - `THIRD_PARTY_NOTICES.md`
 - `docs/PUBLIC_FILE_MANIFEST.md`
 - `docs/architecture.md`
+- `docs/portfolio-media/architecture.svg`
+- `docs/portfolio-media/data-model.svg`
+- `docs/portfolio-media/mobile-home.png`
+- `docs/portfolio-media/mobile-review.png`
+- `docs/portfolio-media/mobile-search.png`
+- `docs/portfolio-media/synthetic-cover-letter.png`
+- `docs/portfolio-media/synthetic-resume.png`
 - `docs/screenshots/grounding.png`
 - `docs/screenshots/pipeline.png`
 - `docs/screenshots/v3-history-applied.png`
