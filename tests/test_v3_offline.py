@@ -10,7 +10,7 @@ import os
 import socket
 
 from openpyxl import load_workbook
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 from aje_v3.email_confirmation import GmailConfirmationMailbox, check_confirmations
 from aje_v3.offline import OfflineNetwork, playwright_startup
@@ -61,7 +61,7 @@ def exercise_dashboard(screenshots=None):
 
             wait_for(fully_prepared, "complete, partial, and unavailable fixtures")
             page.locator("#count-fully").get_by_text("1").wait_for() if False else None
-            page.wait_for_function("document.querySelector('#count-fully').textContent.trim() === '1'")
+            expect(page.locator('#count-fully')).to_have_text('1')
             if screenshots:
                 page.screenshot(path=str(screenshots / "v3-home.png"), animations="disabled")
             batch = db.latest_discovery_batch(owner)

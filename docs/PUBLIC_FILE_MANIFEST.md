@@ -1,5 +1,7 @@
 # Exact portfolio file manifest
 
+This list describes the V3 publication only. V4 is described in [v4-release.md](v4-release.md).
+
 The proposed public tree contains 112 files, including this manifest. It preserves the executable source, tests and original fixture assets from the approved V3 baseline.
 
 - `.gitattributes`
