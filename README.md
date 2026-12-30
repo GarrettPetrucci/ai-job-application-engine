@@ -1,11 +1,18 @@
 # AI Job Application Engine
 
-A local Windows system that finds data-engineering roles, rates them against verified experience, coordinates AI agents
+A local Windows system that finds roles across data engineering, analytics engineering, data analytics, and applied AI/ML, rates them against verified experience, coordinates AI agents
 that tailor documents and fill employer forms, and keeps a duplicate-safe record of what was actually submitted.
 
 ![V4 home page with entirely fictional data](v4/docs/screenshots/home.png)
 
 *Every name, employer, posting and answer in the screenshots and demo is fictional.*
+
+## Engineering at a glance
+
+- **Data pipeline:** ingest and normalize vacancy records, score fit against verified experience and hard requirements, and maintain an auditable SQLite queue.
+- **Applied AI:** coordinate specialist research, writing, browser and review roles around a deterministic workflow; require evidence for claims and explicit approval for user-owned decisions.
+- **Reliability:** duplicate prevention, receipt-based confirmation, recoverable worker claims, safe failure handling and automated regression checks.
+- **Portfolio boundary:** the public demo and interface use fictional records; live account integrations, personal data and real submission automation remain private.
 
 ## What it does
 
